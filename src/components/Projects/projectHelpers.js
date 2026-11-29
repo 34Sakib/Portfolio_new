@@ -17,7 +17,12 @@ import {
   Layers,
   FileCode,
   Server,
-  Terminal
+  Terminal,
+  Gamepad2,
+  Headphones,
+  Box,
+  Volume2,
+  Zap
 } from 'lucide-react';
 
 // Custom inline SVG GitHub Icon using pure React.createElement
@@ -53,6 +58,20 @@ export const projectColorPalette = {
     glow: 'rgba(225, 29, 72, 0.28)',
     accent: '#FDA4AF',
     category: 'International Education Platform'
+  },
+  14: { // RAJPATH -> Cyberpunk Sunset Amber & Neon Flame
+    primary: '#F97316',
+    secondary: '#EA580C',
+    glow: 'rgba(249, 115, 22, 0.28)',
+    accent: '#FDE047',
+    category: 'Open-City 3D Driving & Action Game'
+  },
+  15: { // STILLWAVE -> Atmospheric Emerald & Deep Zen Teal
+    primary: '#10B981',
+    secondary: '#059669',
+    glow: 'rgba(16, 185, 129, 0.28)',
+    accent: '#6EE7B7',
+    category: 'Ambient Soundscapes & Audio Sanctuary'
   },
   12: { // Enterprise ERP -> Electric Violet / Royal Indigo
     primary: '#6366F1',
@@ -136,6 +155,8 @@ export const getProjectIcon = (iconName) => {
     case 'Database': return React.createElement(Database, { size: 15 });
     case 'Coffee': return React.createElement(Coffee, { size: 15 });
     case 'Award': return React.createElement(Award, { size: 15 });
+    case 'Gamepad2': return React.createElement(Gamepad2, { size: 15 });
+    case 'Headphones': return React.createElement(Headphones, { size: 15 });
     default: return React.createElement(Code, { size: 15 });
   }
 };
@@ -143,11 +164,16 @@ export const getProjectIcon = (iconName) => {
 export const getTagIcon = (tagName) => {
   const name = tagName.toLowerCase();
   if (name.includes('react')) return React.createElement(Atom, { size: 12, className: "tag-icon text-react", style: { color: '#00d8ff' } });
+  if (name.includes('next')) return React.createElement(Globe, { size: 12, className: "tag-icon text-next", style: { color: '#38bdf8' } });
+  if (name.includes('three') || name.includes('webgl')) return React.createElement(Box, { size: 12, className: "tag-icon text-three", style: { color: '#049ef4' } });
+  if (name.includes('audio')) return React.createElement(Volume2, { size: 12, className: "tag-icon text-audio", style: { color: '#10b981' } });
+  if (name.includes('canvas')) return React.createElement(Layers, { size: 12, className: "tag-icon text-canvas", style: { color: '#f59e0b' } });
+  if (name.includes('gsap') || name.includes('motion')) return React.createElement(Zap, { size: 12, className: "tag-icon text-gsap", style: { color: '#88ce02' } });
   if (name.includes('laravel')) return React.createElement(Flame, { size: 12, className: "tag-icon text-laravel", style: { color: '#ff2d20' } });
-  if (name.includes('mysql') || name.includes('postgres') || name.includes('sqlite')) return React.createElement(Database, { size: 12, className: "tag-icon text-db", style: { color: '#336791' } });
+  if (name.includes('mysql') || name.includes('postgres') || name.includes('sqlite') || name.includes('storage')) return React.createElement(Database, { size: 12, className: "tag-icon text-db", style: { color: '#336791' } });
   if (name.includes('api')) return React.createElement(Globe, { size: 12, className: "tag-icon text-api", style: { color: '#f59e0b' } });
   if (name.includes('php')) return React.createElement(Cpu, { size: 12, className: "tag-icon text-php", style: { color: '#777bb4' } });
-  if (name.includes('bootstrap') || name.includes('tailwind')) return React.createElement(Layers, { size: 12, className: "tag-icon text-tailwind", style: { color: '#38bdf8' } });
+  if (name.includes('bootstrap') || name.includes('tailwind') || name.includes('css')) return React.createElement(Layers, { size: 12, className: "tag-icon text-tailwind", style: { color: '#38bdf8' } });
   if (name.includes('vite')) return React.createElement(Flame, { size: 12, className: "tag-icon text-vite", style: { color: '#646cff' } });
   if (name.includes('zustand')) return React.createElement(Cpu, { size: 12, className: "tag-icon text-zustand", style: { color: '#ff9900' } });
   if (name.includes('i18n')) return React.createElement(Globe, { size: 12, className: "tag-icon text-i18n", style: { color: '#10b981' } });

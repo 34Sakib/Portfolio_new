@@ -3,6 +3,8 @@ import codexlabasia from '../assets/codexlabasia.png';
 import kino from '../assets/kino.png';
 import nuvara from '../assets/Nuvara.png';
 import mentorsGlobal from '../assets/mentors_global.png';
+import rajpath from '../assets/Rajpath.png';
+import stillwave from '../assets/stillwave.png';
 import erp from '../assets/erp.png';
 import fruitmart from '../assets/fruitmart.png';
 import crmEcommerce from '../assets/crm_ecommerce.png';
@@ -48,6 +50,44 @@ const rawProjectsData = [
     icon: "GraduationCap",
     color: "from-rose-500 to-red-600",
     bgColor: "bg-rose-50"
+  },
+  {
+    id: 14,
+    title: "RAJPATH - Open-City 3D Driving & Action Game",
+    subtitle: "Open-World 3D Driving, Combat & Mission Simulation",
+    keyMetric: "Real-time Three.js Engine • Autonomous AI Traffic",
+    description: "Browser-based open-world 3D driving and action game set across procedurally generated Chattogram and Noakhali street grids with autonomous traffic, timed missions, police pursuit mechanics, and responsive desktop and mobile controls.",
+    features: [
+      "Built a real-time Three.js 3D city engine featuring wide dual-lane road grids, kerbed footpaths, traffic and pedestrian signal cycles, Bengali storefront signage, safehouse parking lots, perimeter mountains/river environments with animated boats, and instanced world geometry.",
+      "Implemented physics-driven vehicle handling across four vehicle classes (motorcycle, car, CNG, and bus) with speed-based steering, collision damage and vehicle breakdown effects, carjacking, and AI traffic and pedestrian simulation.",
+      "Engineered combat, wanted-level, and mission systems combining firearm and melee hit detection, escalating police patrols and roadblocks, timed 5-checkpoint Nightfall runs, interactive minimap/world map navigation, and persistent localStorage progression (XP, rank, cash, and best times).",
+      "Designed unified desktop (Pointer Lock, WASD, mouse combat) and mobile touch controls (360° analog virtual joystick, camera look pad, multi-button HUD), paired with procedural Web Audio API sound synthesis (engines, horns, sirens, footsteps, and gunfire)."
+    ],
+    image: rajpath,
+    tags: ["Next.js 15", "React 19", "TypeScript 5", "Three.js", "WebGL", "Web Audio API", "HTML5 Canvas", "CSS3", "localStorage"],
+    demoLink: "https://rajpath-360.vercel.app/",
+    icon: "Gamepad2",
+    color: "from-amber-500 to-orange-600",
+    bgColor: "bg-orange-50"
+  },
+  {
+    id: 15,
+    title: "STILLWAVE - Ambient Soundscapes & Atmospheric Audio Sanctuary",
+    subtitle: "Ambient Audio Player & Sensory Focus Sanctuary",
+    keyMetric: "<100ms Audio Latency • 60fps Visualizer",
+    description: "Full-stack ambient soundscape and mindfulness audio platform providing real-time audio streaming, dynamic atmospheric theme adaptation, and low-latency sensory sound environments for focus, deep sleep, and meditation.",
+    features: [
+      "Designed and built a high-performance audio engine combining HTML5 Audio streaming with the Web Audio API graph (GainNode, BiquadFilterNode, AnalyserNode), delivering instant playback start times (<100ms) and real-time 60fps HTML5 Canvas waveform visualizations.",
+      "Engineered a reactive chromatic ambiance engine that dynamically morphs site-wide palette gradients, lighting accents, and typography styles to reflect each individual soundscape’s acoustic identity.",
+      "Built essential wellness tools including sleep timers with exponential decay volume fades, sound favoriting with local state persistence, and curated multi-track preset environments.",
+      "Implemented buttery-smooth GSAP ScrollTrigger and Web Animations API (WAAPI) pipelines with GPU compositor isolation, throttled state updates, and cached cursor metrics to eliminate layout thrashing."
+    ],
+    image: stillwave,
+    tags: ["Next.js 16", "React 19", "TypeScript", "Web Audio API", "Tailwind CSS v4", "Zustand", "GSAP", "HTML5 Canvas", "Motion", "REST API"],
+    demoLink: "https://www.stillwave.me/",
+    icon: "Headphones",
+    color: "from-emerald-500 to-teal-700",
+    bgColor: "bg-emerald-50"
   },
   {
     id: 12,

@@ -16,6 +16,7 @@ import ProjectDetailModal from './ProjectDetailModal';
 
 const CATEGORY_FILTERS = [
   { id: 'all', label: 'All Projects' },
+  { id: 'creative', label: '3D & Interactive Audio' },
   { id: 'edtech', label: 'EdTech & Learning' },
   { id: 'ecommerce', label: 'E-Commerce' },
   { id: 'enterprise', label: 'ERP & Enterprise' },
@@ -36,6 +37,9 @@ export const AllProjects = ({ onBack }) => {
   // Filter projects dynamically
   const filteredProjects = useMemo(() => {
     if (selectedFilter === 'all') return projectsData;
+    if (selectedFilter === 'creative') {
+      return projectsData.filter(p => [14, 15].includes(p.id));
+    }
     if (selectedFilter === 'edtech') {
       return projectsData.filter(p => [13, 9, 8].includes(p.id));
     }
