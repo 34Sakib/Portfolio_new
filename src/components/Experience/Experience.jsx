@@ -87,7 +87,10 @@ export const Experience = () => {
               <span className="browser-dot yellow"></span>
               <span className="browser-dot green"></span>
             </div>
-            <div className="browser-window-title">Experience</div>
+            <div className="browser-window-title">
+              <Lock size={10} className="browser-lock-icon" style={{ color: 'var(--primary-accent)' }} />
+              <span>Experience</span>
+            </div>
           </div>
 
           <div className="browser-content">
