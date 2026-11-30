@@ -114,10 +114,7 @@ function App() {
         )}
       </main>
 
-      <Footer 
-        currentRoute={currentRoute} 
-        onNavigateHome={(sectionId) => navigateTo('/', sectionId)} 
-      />
+      <Footer />
 
       {/* Floating WhatsApp chat widget */}
       <WhatsAppButton />

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Premium Typographic Footer Styles
+   Premium Typographic Footer Styles (Harmonized with Portfolio Palette)
    All colors derive strictly from --ft-* CSS variables defined in tokens.css.
-   Zero hardcoded colors. Flat, architectural, and fully responsive.
+   Zero hardcoded colors. Flat, shaded, architectural, and fully responsive.
    ========================================================================== */
 
 .footer-premium {
@@ -9,12 +9,12 @@
   width: 100%;
   background-color: var(--ft-bg);
   background-image:
-    radial-gradient(ellipse 80% 65% at 50% 100%, var(--ft-glow) 0%, transparent 72%),
+    radial-gradient(ellipse 85% 65% at 50% 100%, var(--ft-glow) 0%, transparent 72%),
     linear-gradient(180deg, var(--ft-bg-mid) 0%, var(--ft-bg) 52%, var(--ft-bg-mid) 100%);
   box-shadow: inset 0 24px 48px -28px var(--ft-glow);
   color: var(--ft-text);
   border-top: 1px solid var(--ft-line);
-  padding: 2.5rem 0 0;
+  padding: 2.25rem 0 0;
   margin-top: auto;
   overflow: hidden;
   transition:
@@ -29,7 +29,7 @@
   bottom: -20%;
   left: 50%;
   transform: translateX(-50%) scale(1);
-  width: min(88vw, 820px);
+  width: min(88vw, 860px);
   height: 220px;
   background: radial-gradient(closest-side, var(--ft-glow), transparent);
   filter: blur(30px);
@@ -60,10 +60,10 @@
   padding: 0 2rem;
 }
 
-/* Fade-up Reveal for Top & Meta Rows */
+/* Fade-up Reveal */
 .footer-fade-row {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(24px);
   transition:
     opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -75,70 +75,13 @@
 }
 
 /* ==========================================================================
-   1. Top Row: Text-Roll Navigation Links + Back-to-Top Ring Button
+   1. Centered Back-to-Top Ring Button Row
    ========================================================================== */
-.footer-top-row {
+.footer-action-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-bottom: 1.35rem;
-}
-
-.footer-links-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem 2.5rem;
-}
-
-/* Text-roll link hover effect using data-t attribute */
-.footer-nav-link {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  line-height: 1.7;
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--ft-text);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.4s ease;
-}
-
-.footer-nav-link .nav-link-text {
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.footer-nav-link::after {
-  content: attr(data-t);
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 100%;
-  color: var(--ft-accent);
-  font-weight: 600;
-  transition:
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.4s ease;
-}
-
-.footer-nav-link:hover .nav-link-text,
-.footer-nav-link:focus-visible .nav-link-text {
-  transform: translateY(-100%);
-}
-
-.footer-nav-link:hover::after,
-.footer-nav-link:focus-visible::after {
-  transform: translateY(-100%);
-}
-
-.footer-nav-link:focus-visible {
-  outline: 2px solid var(--ft-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+  justify-content: center;
+  padding-bottom: 1.5rem;
 }
 
 /* Back-to-Top Button (54px circle with SVG scroll progress ring) */
@@ -201,8 +144,8 @@
 
 .back-to-top-arrow-box {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -236,67 +179,8 @@
   }
 }
 
-/* 1px Hairline Divider */
-.footer-hairline {
-  width: 100%;
-  height: 1px;
-  background: var(--ft-line);
-  transition: background-color 0.4s ease;
-}
-
 /* ==========================================================================
-   2. Meta Row: Copyright & Gold-Gradient Shimmer Tagline
-   ========================================================================== */
-.footer-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 1.15rem 0 1.45rem;
-  font-size: 0.875rem;
-}
-
-.footer-meta-left {
-  color: var(--ft-muted);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  transition: color 0.4s ease;
-}
-
-.footer-meta-right {
-  font-weight: 500;
-  letter-spacing: 0.015em;
-}
-
-.footer-shimmer-tagline {
-  display: inline-block;
-  background: linear-gradient(
-    90deg,
-    var(--ft-accent-deep) 0%,
-    var(--ft-accent) 35%,
-    var(--ft-text-strong) 50%,
-    var(--ft-accent) 65%,
-    var(--ft-accent-deep) 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: taglineShimmer 8s linear infinite;
-}
-
-@keyframes taglineShimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-/* ==========================================================================
-   3. Giant Wordmark ("SAKIB."): Brushed-Metal Texture, Sheen, Reveal & Parallax
+   2. Full-Name Wordmark ("SAKIB AL MAHAMUD."): Brushed Texture, Sheen & Parallax
    ========================================================================== */
 .footer-wordmark-measure {
   position: absolute;
@@ -309,8 +193,8 @@
   font-size: 100px;
   font-family: var(--font-display, var(--font-sans));
   font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 
@@ -320,10 +204,11 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding-top: 0.25rem;
-  /* Negative bottom margin lets baseline tuck cleanly into footer bottom edge */
+  padding: 0.9rem 0 0;
+  /* Subtle negative margin lets baseline sit smoothly against bottom footer edge */
   margin-bottom: -0.05em;
   user-select: none;
+  touch-action: pan-y;
 }
 
 .footer-giant-wordmark {
@@ -331,19 +216,19 @@
   align-items: baseline;
   justify-content: center;
   margin: 0;
-  padding: 0.08em 0 0;
+  padding: 0.14em 0 0;
   white-space: nowrap;
   font-family: var(--font-display, var(--font-sans));
   font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
   opacity: var(--ft-wordmark-opacity);
-  /* Reveal initial state */
-  clip-path: inset(-20% 100% -20% 0);
+  /* Reveal initial state with ample top inset so bouncing letters never clip */
+  clip-path: inset(-45% 100% -20% 0);
   transform: translateY(30%);
-  /* Parallax updates the CSS `translate` property independently */
-  translate: 0px 36px;
+  /* Parallax updates CSS `translate` property independently */
+  translate: 0px 40px;
   transition:
     clip-path 1.8s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -352,7 +237,7 @@
 }
 
 .footer-giant-wordmark.is-revealed {
-  clip-path: inset(-20% -5% -20% -5%);
+  clip-path: inset(-45% -5% -20% -5%);
   transform: none;
 }
 
@@ -360,8 +245,45 @@
   opacity: var(--ft-wordmark-opacity-hover);
 }
 
-/* Textured metal letters + 260% sheen sweep overlay */
-.footer-wordmark-letters {
+.footer-wordmark-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+/* Outer character wrapper handles spring bounce on touch/hover without disrupting inner sheen */
+.footer-wordmark-char-wrap {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.footer-wordmark-char-wrap.is-bouncing {
+  animation: letterBounce 0.62s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes letterBounce {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  24% {
+    transform: translateY(-0.22em) scale(0.94, 1.08);
+  }
+  52% {
+    transform: translateY(0.05em) scale(1.06, 0.94);
+  }
+  76% {
+    transform: translateY(-0.07em) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* Textured metal letter + 260% sheen sweep overlay */
+.footer-wordmark-char {
   display: inline-block;
   background-image:
     linear-gradient(100deg, transparent 42%, var(--ft-sheen) 50%, transparent 58%),
@@ -372,7 +294,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  transition: filter 0.25s ease;
   animation: wordmarkSheenSweep 7s cubic-bezier(0.4, 0, 0.2, 1) 2s infinite;
+}
+
+.footer-wordmark-char-wrap.is-bouncing .footer-wordmark-char {
+  filter: brightness(1.18) drop-shadow(0 6px 14px var(--ft-glow));
 }
 
 @keyframes wordmarkSheenSweep {
@@ -400,44 +327,46 @@
   }
   50% {
     transform: translateY(-0.06em);
-    text-shadow: 0 0 28px var(--ft-glow);
+    text-shadow: 0 0 24px var(--ft-glow);
   }
 }
 
 /* ==========================================================================
-   Responsive Adjustments (< 640px)
+   Responsive Adjustments (Tablet & Mobile)
    ========================================================================== */
+@media (max-width: 900px) {
+  .footer-inner-container {
+    padding: 0 1.5rem;
+  }
+}
+
 @media (max-width: 640px) {
   .footer-premium {
-    padding-top: 2rem;
+    padding-top: 1.75rem;
   }
 
   .footer-inner-container {
     padding: 0 1.25rem;
   }
 
-  .footer-top-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .footer-links-group {
-    gap: 0.65rem 1.35rem;
+  .footer-action-row {
+    padding-bottom: 1.15rem;
   }
 
   .footer-back-to-top {
     width: 48px;
     height: 48px;
   }
+}
 
-  .footer-meta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding: 1rem 0 1.25rem;
-    font-size: 0.8125rem;
+@media (max-width: 400px) {
+  .footer-inner-container {
+    padding: 0 1rem;
+  }
+
+  .footer-back-to-top {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -456,31 +385,26 @@
   }
 
   .footer-giant-wordmark {
-    clip-path: inset(-20% -5% -20% -5%);
+    clip-path: inset(-45% -5% -20% -5%);
     transform: none;
     translate: 0px 0px;
     transition: opacity 0.4s ease;
   }
 
-  .footer-wordmark-letters {
+  .footer-wordmark-char {
     animation: none;
     background-position: -60% 0, 0 0;
+  }
+
+  .footer-wordmark-char-wrap.is-bouncing {
+    animation: none;
   }
 
   .footer-wordmark-dot {
     animation: none;
   }
 
-  .footer-shimmer-tagline {
-    animation: none;
-  }
-
   .footer-back-to-top:hover .back-to-top-arrow {
     animation: none;
-  }
-
-  .footer-nav-link .nav-link-text,
-  .footer-nav-link::after {
-    transition: none;
   }
 }

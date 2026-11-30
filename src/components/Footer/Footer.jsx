@@ -2,20 +2,15 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowUp } from 'lucide-react';
 import './footer.css';
 
-// Footer navigation links mapped to portfolio sections
-const FOOTER_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Credentials', href: '#credentials' },
-  { label: 'Contact', href: '#contact' }
-];
+const WORDMARK_NAME = 'SAKIB AL MAHAMUD';
+const WORDMARK_CHARS = WORDMARK_NAME.split('');
 
-export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
+export const Footer = () => {
   const footerRef = useRef(null);
   const wordmarkRef = useRef(null);
   const wordmarkMeasureRef = useRef(null);
+  const charWrapRefs = useRef([]);
+  const lastTouchCharRef = useRef(null);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isRevealed, setIsRevealed] = useState(() => {
@@ -26,17 +21,16 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
   });
   const rafId = useRef(null);
 
-  // Dynamically size wordmark ("SAKIB.") proportionally so it stays bold yet compact
+  // Dynamically size full-name wordmark ("SAKIB AL MAHAMUD.") to span 94% of container/viewport width
   const fitWordmark = useCallback(() => {
     if (!wordmarkRef.current || !wordmarkMeasureRef.current) return;
     const measuredWidth = wordmarkMeasureRef.current.offsetWidth;
     if (!measuredWidth) return;
 
     const viewportWidth = window.innerWidth;
-    const targetWidth = Math.min(viewportWidth * 0.88, 720);
-    const rawFontSize = (100 * targetWidth) / measuredWidth;
-    const clampedFontSize = Math.min(Math.max(rawFontSize, 56), 175);
-    wordmarkRef.current.style.fontSize = `${clampedFontSize}px`;
+    const targetWidth = Math.min(viewportWidth, 1440) * 0.94;
+    const computedFontSize = (100 * targetWidth) / measuredWidth;
+    wordmarkRef.current.style.fontSize = `${Math.min(computedFontSize, 130)}px`;
   }, []);
 
   useEffect(() => {
@@ -73,7 +67,7 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
         const vh = window.innerHeight;
         if (rect.top < vh && rect.bottom > 0) {
           const visibilityRatio = Math.min(Math.max((vh - rect.top) / rect.height, 0), 1);
-          const offset = (1 - visibilityRatio) * 36;
+          const offset = (1 - visibilityRatio) * 40;
           wordmarkRef.current.style.translate = `0px ${offset.toFixed(2)}px`;
         }
       }
@@ -121,24 +115,39 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    const id = href.replace('#', '');
+  // Trigger bouncy spring physics on any letter or dot without triggering React re-renders
+  const triggerLetterBounce = useCallback((idx) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = charWrapRefs.current[idx];
+    if (!el) return;
+    el.classList.remove('is-bouncing');
+    // Force reflow so rapid consecutive touches cleanly replay the animation
+    void el.offsetWidth;
+    el.classList.add('is-bouncing');
+  }, []);
 
-    if (currentRoute === '/projects' && onNavigateHome) {
-      onNavigateHome(id);
-      return;
-    }
-
-    const el = document.getElementById(id);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
+  const handleTouchMove = useCallback(
+    (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      const touch = e.touches[0];
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      const charEl = target?.closest?.('[data-char-idx]');
+      if (!charEl) {
+        lastTouchCharRef.current = null;
+        return;
+      }
+      const idx = Number(charEl.getAttribute('data-char-idx'));
+      if (!Number.isNaN(idx) && lastTouchCharRef.current !== idx) {
+        lastTouchCharRef.current = idx;
+        triggerLetterBounce(idx);
+      }
+    },
+    [triggerLetterBounce]
+  );
 
   // Circle radius = 22 -> circumference = 2 * pi * 22 = 138.23 (~138.2)
   const strokeDashoffset = 138.2 * (1 - scrollProgress);
+  const dotIndex = WORDMARK_CHARS.length;
 
   return (
     <footer ref={footerRef} className="footer-premium" role="contentinfo">
@@ -147,29 +156,25 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
 
       {/* Offscreen measurement element pinned to 100px font-size */}
       <div ref={wordmarkMeasureRef} className="footer-wordmark-measure" aria-hidden="true">
-        <span>SAKIB</span>
-        <span className="footer-wordmark-dot">.</span>
+        {WORDMARK_CHARS.map((char, idx) =>
+          char === ' ' ? (
+            <span key={idx} className="footer-wordmark-space">
+              &nbsp;
+            </span>
+          ) : (
+            <span key={idx} className="footer-wordmark-char-wrap">
+              <span className="footer-wordmark-char">{char}</span>
+            </span>
+          )
+        )}
+        <span className="footer-wordmark-char-wrap">
+          <span className="footer-wordmark-dot">.</span>
+        </span>
       </div>
 
-      {/* Main Content Container (max-width 1240px) */}
+      {/* Centered Back-to-Top SVG Scroll Progress Ring */}
       <div className="footer-inner-container">
-        {/* 1. Top Row: Navigation links on left, Back-to-Top SVG progress button on right */}
-        <div className={`footer-top-row footer-fade-row ${isRevealed ? 'is-revealed' : ''}`}>
-          {/* Using <div> instead of <nav> so global fixed `nav` styles do not capture it */}
-          <div className="footer-links-group" aria-label="Footer navigation">
-            {FOOTER_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="footer-nav-link"
-                data-t={link.label}
-                onClick={(e) => handleLinkClick(e, link.href)}
-              >
-                <span className="nav-link-text">{link.label}</span>
-              </a>
-            ))}
-          </div>
-
+        <div className={`footer-action-row footer-fade-row ${isRevealed ? 'is-revealed' : ''}`}>
           <button
             type="button"
             className="footer-back-to-top"
@@ -192,35 +197,76 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
             </div>
           </button>
         </div>
-
-        {/* 1px Hairline Divider */}
-        <div className="footer-hairline" />
-
-        {/* 2. Meta Row: Copyright & location on left, gold-shimmer tagline on right */}
-        <div
-          className={`footer-meta-row footer-fade-row ${isRevealed ? 'is-revealed' : ''}`}
-          style={{ transitionDelay: '0.12s' }}
-        >
-          <div className="footer-meta-left">
-            <span>&copy; {new Date().getFullYear()} Sakib Al Mahamud &middot; Dhaka, Bangladesh</span>
-          </div>
-          <div className="footer-meta-right">
-            <span className="footer-shimmer-tagline">
-              Crafting High-Performance Web Architecture
-            </span>
-          </div>
-        </div>
       </div>
 
-      {/* 3. Giant Full-Width Fitted Wordmark */}
-      <div className="footer-wordmark-stage">
+      {/* Full-Width Fitted Wordmark with Per-Letter Touch & Hover Bounce */}
+      <div
+        className="footer-wordmark-stage"
+        onTouchMove={handleTouchMove}
+        onTouchEnd={() => {
+          lastTouchCharRef.current = null;
+        }}
+      >
         <div
           ref={wordmarkRef}
           className={`footer-giant-wordmark ${isRevealed ? 'is-revealed' : ''}`}
           aria-hidden="true"
         >
-          <span className="footer-wordmark-letters">SAKIB</span>
-          <span className="footer-wordmark-dot">.</span>
+          {WORDMARK_CHARS.map((char, idx) =>
+            char === ' ' ? (
+              <span key={idx} className="footer-wordmark-space">
+                &nbsp;
+              </span>
+            ) : (
+              <span
+                key={idx}
+                ref={(el) => {
+                  charWrapRefs.current[idx] = el;
+                }}
+                data-char-idx={idx}
+                className="footer-wordmark-char-wrap"
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') triggerLetterBounce(idx);
+                }}
+                onTouchStart={() => {
+                  lastTouchCharRef.current = idx;
+                  triggerLetterBounce(idx);
+                }}
+                onClick={() => triggerLetterBounce(idx)}
+                onAnimationEnd={(e) => {
+                  if (e.animationName === 'letterBounce') {
+                    e.currentTarget.classList.remove('is-bouncing');
+                  }
+                }}
+              >
+                <span className="footer-wordmark-char">{char}</span>
+              </span>
+            )
+          )}
+
+          {/* Accent Dot (also bounces when touched) */}
+          <span
+            ref={(el) => {
+              charWrapRefs.current[dotIndex] = el;
+            }}
+            data-char-idx={dotIndex}
+            className="footer-wordmark-char-wrap"
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') triggerLetterBounce(dotIndex);
+            }}
+            onTouchStart={() => {
+              lastTouchCharRef.current = dotIndex;
+              triggerLetterBounce(dotIndex);
+            }}
+            onClick={() => triggerLetterBounce(dotIndex)}
+            onAnimationEnd={(e) => {
+              if (e.animationName === 'letterBounce') {
+                e.currentTarget.classList.remove('is-bouncing');
+              }
+            }}
+          >
+            <span className="footer-wordmark-dot">.</span>
+          </span>
         </div>
       </div>
     </footer>
