@@ -26,16 +26,17 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
   });
   const rafId = useRef(null);
 
-  // Dynamically size giant wordmark ("SAKIB.") so it spans 96% of min(viewportWidth, 1500)
+  // Dynamically size wordmark ("SAKIB.") proportionally so it stays bold yet compact
   const fitWordmark = useCallback(() => {
     if (!wordmarkRef.current || !wordmarkMeasureRef.current) return;
     const measuredWidth = wordmarkMeasureRef.current.offsetWidth;
     if (!measuredWidth) return;
 
     const viewportWidth = window.innerWidth;
-    const targetWidth = Math.min(viewportWidth, 1500) * 0.96;
-    const computedFontSize = (100 * targetWidth) / measuredWidth;
-    wordmarkRef.current.style.fontSize = `${computedFontSize}px`;
+    const targetWidth = Math.min(viewportWidth * 0.88, 720);
+    const rawFontSize = (100 * targetWidth) / measuredWidth;
+    const clampedFontSize = Math.min(Math.max(rawFontSize, 56), 175);
+    wordmarkRef.current.style.fontSize = `${clampedFontSize}px`;
   }, []);
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export const Footer = ({ currentRoute = '/', onNavigateHome }) => {
         const vh = window.innerHeight;
         if (rect.top < vh && rect.bottom > 0) {
           const visibilityRatio = Math.min(Math.max((vh - rect.top) / rect.height, 0), 1);
-          const offset = (1 - visibilityRatio) * 60;
+          const offset = (1 - visibilityRatio) * 36;
           wordmarkRef.current.style.translate = `0px ${offset.toFixed(2)}px`;
         }
       }
