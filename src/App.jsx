@@ -9,6 +9,7 @@ import AllProjects from './components/Projects/AllProjects';
 import Education from './components/Education/Education';
 import Certificates from './components/Certificates/Certificates';
 import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
 import WhatsAppButton from './components/ui/WhatsAppButton';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -113,13 +114,10 @@ function App() {
         )}
       </main>
 
-      <footer className="footer glass-panel">
-        <div className="container footer-container">
-          <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} Sakib Al Mahamud.
-          </p>
-        </div>
-      </footer>
+      <Footer 
+        currentRoute={currentRoute} 
+        onNavigateHome={(sectionId) => navigateTo('/', sectionId)} 
+      />
 
       {/* Floating WhatsApp chat widget */}
       <WhatsAppButton />
